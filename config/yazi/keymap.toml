@@ -1,0 +1,27 @@
+#:schema https://yazi-rs.github.io/schemas/keymap.json
+# Additions on top of Yazi's default keys (press ~ or F1 in yazi for the full list).
+
+[mgr]
+prepend_keymap = [
+	# Navigation
+	{ on = "l",          run = "plugin smart-enter",           desc = "Enter directory or open file" },
+	{ on = "<Right>",    run = "plugin smart-enter",           desc = "Enter directory or open file" },
+	{ on = "f",          run = "plugin jump-to-char",          desc = "Jump to a file by its first character" },
+	{ on = "F",          run = "plugin smart-filter",          desc = "Smart filter (Enter opens a single match)" },
+	{ on = [ "g", "D" ], run = "cd ~/Developer",               desc = "Go to ~/Developer" },
+	{ on = [ "g", "k" ], run = "cd ~/Desktop",                 desc = "Go to ~/Desktop" },
+	{ on = [ "g", "p" ], run = "cd ~/Pictures",                desc = "Go to ~/Pictures" },
+	{ on = [ "g", "a" ], run = "cd /Applications",             desc = "Go to /Applications" },
+
+	# Panes
+	{ on = "T",          run = "plugin toggle-pane max-preview", desc = "Maximize or restore the preview" },
+	{ on = "<A-p>",      run = "plugin toggle-pane min-preview", desc = "Hide or show the preview" },
+
+	# Files
+	{ on = [ "c", "m" ], run = "plugin chmod",                 desc = "Chmod selected files" },
+	{ on = "<A-d>",      run = "plugin diff",                  desc = "Diff the selected file with the hovered one" },
+	{ on = "M",          run = "plugin mount",                 desc = "Mount / unmount / eject disks" },
+	{ on = "<C-q>",      run = 'shell -- qlmanage -p "$@" >/dev/null 2>&1', desc = "Quick Look the selection" },
+	{ on = "<A-r>",      run = 'shell -- open -R "$1"',        desc = "Reveal in Finder" },
+	{ on = "<A-s>",      run = 'shell "$SHELL" --block',       desc = "Open a shell here (exit to return)" },
+]

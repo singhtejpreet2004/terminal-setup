@@ -1,0 +1,9 @@
+# <path under ~/.oh-my-zsh> <repo> <commit>. "." is Oh My Zsh itself. Only missing items are cloned.
+. ohmyzsh/ohmyzsh 85eb471f60886ff4344dc7ede65b247640ccb287
+custom/themes/powerlevel10k romkatv/powerlevel10k 7ddd1b2715c3844275214347a3572ac1fdd6dc39
+custom/plugins/fzf-tab Aloxaf/fzf-tab 24105b15714bfec37989ed5c5b6e60f572253019
+custom/plugins/zsh-autosuggestions zsh-users/zsh-autosuggestions 85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5
+custom/plugins/zsh-defer romkatv/zsh-defer 53a26e287fbbe2dcebb3aa1801546c6de32416fa
+custom/plugins/zsh-abbr olets/zsh-abbr 889f4772c12b9dbe4965bbd56f2572af0a28fa3b
+custom/plugins/fast-syntax-highlighting zdharma-continuum/fast-syntax-highlighting 4672ad5dd9ad68a7effc1476d65afb7c584ce2b3
+custom/plugins/zsh-history-substring-search zsh-users/zsh-history-substring-search a0bdb0d47dbaba31dba2db7af8c48a5d9c74049a

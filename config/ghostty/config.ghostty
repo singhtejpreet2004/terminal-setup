@@ -1,0 +1,79 @@
+# ==============================================================================
+# Ghostty Configuration
+# ==============================================================================
+
+# App Icon 
+
+macos-icon = retro
+
+# --- Theme & Visuals ---
+theme = TokyoNight
+background-opacity = 0.88
+background-blur = true
+window-colorspace = display-p3
+macos-titlebar-style = hidden
+window-padding-x = 12
+window-padding-y = 12
+window-padding-balance = true
+window-save-state = always
+
+# --- Typography ---
+font-family = "MesloLGS Nerd Font Mono"
+font-size = 16
+font-thicken = true
+
+# --- Cursor & Mouse --- 
+cursor-style = block
+cursor-style-blink = false
+mouse-hide-while-typing = true
+mouse-scroll-multiplier = 2
+confirm-close-surface = false
+
+# --- macOS Integration ---
+macos-option-as-alt = left
+shell-integration-features = no-cursor,sudo,no-title
+
+# ==============================================================================
+# KEYBINDINGS
+# ==============================================================================
+
+# --- Tabs ---
+keybind = super+t=new_tab
+keybind = super+w=close_surface
+keybind = super+shift+right=next_tab
+keybind = super+shift+left=previous_tab
+
+# Jump directly to Tabs (Cmd + 1..9)
+keybind = super+1=goto_tab:1
+keybind = super+2=goto_tab:2
+keybind = super+3=goto_tab:3
+keybind = super+4=goto_tab:4
+keybind = super+5=goto_tab:5
+keybind = super+6=goto_tab:6
+keybind = super+7=goto_tab:7
+keybind = super+8=goto_tab:8
+keybind = super+9=goto_tab:9
+
+# --- Splits & Surfaces ---
+keybind = super+d=close_surface
+keybind = super+shift+k=new_split:right
+keybind = super+shift+o=new_split:down
+
+# Navigation Between Splits (Option + Arrow Keys)
+keybind = alt+right=goto_split:right
+keybind = alt+left=goto_split:left
+keybind = alt+up=goto_split:top
+keybind = alt+down=goto_split:bottom
+
+# --- Inputs ---
+keybind = shift+enter=text:\n
+
+# --- Behaviour ---
+# Selecting text copies it to the clipboard
+copy-on-select = clipboard
+# cmd+shift+e: make all splits equal size
+keybind = super+shift+e=equalize_splits
+# cmd+shift+r: reload config
+keybind = super+shift+r=reload_config
+# ctrl+`: drop-down Quick Terminal from anywhere (needs Accessibility permission)
+keybind = global:ctrl+grave_accent=toggle_quick_terminal
