@@ -43,7 +43,7 @@ for s in $(printf '%s' "$ONLY,$SKIP" | tr ',' ' '); do
 done
 
 # ---- backups. manifest lines: replaced|created|default <TAB> name [<TAB> old value]
-record() { mkdir -p "$BK" && printf '%s\t%s\t%s\n' "$1" "$2" "${3:-}" >> "$BK/manifest" || die "cannot write the backup folder"; }
+record() { mkdir -p "$BK" && chmod 700 "$BACKUPS" && printf '%s\t%s\t%s\n' "$1" "$2" "${3:-}" >> "$BK/manifest" || die "cannot write the backup folder"; }
 backup() {  # backup <path relative to HOME>; call just before changing it
   if [ -e "$HOME/$1" ] || [ -L "$HOME/$1" ]; then
     mkdir -p "$BK/files/$(dirname "$1")" && cp -Rp "$HOME/$1" "$BK/files/$1" || die "backup of ~/$1 failed; nothing was replaced"
@@ -51,6 +51,20 @@ backup() {  # backup <path relative to HOME>; call just before changing it
   else
     record created "$1"
   fi
+}
+
+# Install a finished temp file. Replaces a symlink instead of writing through it, so a file managed elsewhere is never edited.
+swap() {  # swap <temp file> <path relative to HOME>
+  local dst="$HOME/$2" mode=644
+  [ ! -e "$dst" ] || mode=$(stat -L -f %Lp "$dst")
+  backup "$2"
+  mkdir -p "$(dirname "$dst")" && cp "$1" "$dst.ts-new" && chmod "$mode" "$dst.ts-new" && mv -f "$dst.ts-new" "$dst" || die "could not write ~/$2"
+  rm -f "$1"
+}
+append() {  # append <text> <path relative to HOME>
+  local tmp; tmp=$(mktemp "${TMPDIR:-/tmp}/ts.XXXXXX") || die "could not create a temporary file"
+  if [ -e "$HOME/$2" ]; then cat "$HOME/$2" > "$tmp" || die "could not read ~/$2"; [ -z "$(tail -c1 "$tmp")" ] || echo >> "$tmp"; fi
+  printf '%s\n' "$1" >> "$tmp"; swap "$tmp" "$2"
 }
 
 put() {  # put <repo file> <path relative to HOME> [mode]
@@ -150,7 +164,7 @@ stage_shell() {
   if [ -e "$HOME/.zshrc.local" ]; then ok "~/.zshrc.local (yours, untouched)"; else put home/zshrc.local.example .zshrc.local; fi
   if grep -qs 'brew shellenv' "$HOME/.zprofile"; then ok "~/.zprofile loads Homebrew"; else
     chg "~/.zprofile (add the Homebrew line)"
-    if [ $DRY = 0 ]; then backup .zprofile; printf '\neval "$(%s/bin/brew shellenv)"\n' "$(brew --prefix)" >> "$HOME/.zprofile" || die "could not write ~/.zprofile"; fi
+    [ $DRY = 1 ] || append "eval \"\$($(brew --prefix)/bin/brew shellenv)\"" .zprofile
   fi
 }
 
@@ -163,13 +177,13 @@ stage_git() {
       local tmp; tmp=$(mktemp "${TMPDIR:-/tmp}/ts.XXXXXX") || die "could not create a temporary file"
       { printf '[include]\n\tpath = ~/.config/git/terminal-setup.gitconfig\n'; [ ! -f "$HOME/.gitconfig" ] || cat "$HOME/.gitconfig"; } > "$tmp" || die "could not read ~/.gitconfig"
       git config --file "$tmp" --list >/dev/null || die "~/.gitconfig has a syntax error; left as it was"
-      backup .gitconfig; cat "$tmp" > "$HOME/.gitconfig" || die "could not write ~/.gitconfig"; rm -f "$tmp"
+      swap "$tmp" .gitconfig
     fi
   fi
   local line; line=$(cat "$REPO/config/git/ignore")
   if grep -qsxF "$line" "$HOME/.config/git/ignore"; then ok "~/.config/git/ignore"; else
     chg "~/.config/git/ignore (add $line)"
-    if [ $DRY = 0 ]; then backup .config/git/ignore; printf '%s\n' "$line" >> "$HOME/.config/git/ignore"; fi
+    [ $DRY = 1 ] || append "$line" .config/git/ignore
   fi
   [ -n "$(git config --global --includes user.email)" ] || warn 'no Git identity yet. Run: git config --global user.name "..." and git config --global user.email "..."'
 }
@@ -248,8 +262,7 @@ stage_claude() {
   else
     cp "$REPO/claude/settings.fragment.json" "$tmp"; chg "~/.claude/settings.json (new)"
   fi
-  if [ $DRY = 0 ]; then backup .claude/settings.json; cat "$tmp" > "$cur" || die "could not write ~/.claude/settings.json"; fi
-  rm -f "$tmp"
+  if [ $DRY = 0 ]; then swap "$tmp" .claude/settings.json; else rm -f "$tmp"; fi
 }
 
 stage_keys() {

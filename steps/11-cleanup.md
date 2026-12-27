@@ -17,13 +17,19 @@ Don't delete anything else. In particular keep `~/.terminal-setup-backup`, which
 
 **If it fails:** it says why under `NOT DELETED` and removes nothing. Fix that cause. If the clone holds changes that aren't in the repo, keep it and tell the user. Never force the deletion with `rm -rf`.
 
-## Final report
-1. What was installed and tested, with the `verify.sh` result
-2. Anything skipped, failed or removed (for example thefuck)
-3. The step 09 table, the short diff of `~/.p10k.zsh`, its `.bak` file name, and a reminder to run `source ~/.p10k.zsh` or open a new tab
-4. Lines moved to `~/.zshrc.local`, without secret values
-5. Undo: `~/.terminal-setup-backup/undo.sh --restore <stamp>`, with each stamp
-6. What only the user can do:
+## Final report (required)
+Write it to `~/.terminal-setup-backup/report.md`, run `chmod 600` on it, and show the whole report in the chat. Say only what you checked. No secret values or internal addresses. Include every section, with "none" where nothing applies:
+
+1. **Result:** complete, or complete except for the listed items
+2. **Steps 00 to 11:** for each one passed, failed or skipped, with its evidence (the check and its result) and the `verify.sh` totals
+3. **Changes:** every file created or replaced, packages and plugins added, keyboard settings
+4. **Work settings kept:** which kinds of lines moved to `~/.zshrc.local`, and that no old line of value was lost
+5. **Prompt (step 09):** the Already Enabled / Missing table, the short diff, the `.bak` file name, and the reminder to run `source ~/.p10k.zsh` or open a new tab
+6. **Security:** confirm that no credential store was opened, nothing was uploaded and no company control was changed; list anything that was blocked
+7. **Problems:** every warning, failure, retry and removed item (for example thefuck), with its effect
+8. **Undo:** `~/.terminal-setup-backup/undo.sh --restore <stamp>` for each stamp, newest first
+9. **Cleanup:** what was deleted and what was kept
+10. **For the user to do:**
    - quit Ghostty (Cmd+Q) and reopen it, then restart Claude Code and check the bar
    - allow Ghostty under Accessibility for the drop-down terminal
    - log out and in for the faster key repeat

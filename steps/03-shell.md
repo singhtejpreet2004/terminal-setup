@@ -10,7 +10,7 @@ Note the backup stamp. Compare the old and new profile:
 diff ~/.terminal-setup-backup/<stamp>/files/.zshrc ~/.zshrc
 ```
 
-Append the lines noted in step 01 to `~/.zshrc.local`. Leave out stock Oh My Zsh comments and anything the new `.zshrc` already does.
+Append the lines noted in step 01 to `~/.zshrc.local`. Move lines that hold secrets without printing them, then run `chmod 600 ~/.zshrc.local`. Leave out stock Oh My Zsh comments and anything the new `.zshrc` already does.
 
 ```sh
 zsh -n ~/.zshrc && zsh -n ~/.zshrc.local
