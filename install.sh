@@ -202,7 +202,7 @@ stage_yazi() {
 
 stage_nvim() {
   # lazy-lock.json and lazyvim.json change as you use Neovim, so they don't count as differences.
-  if [ -d "$HOME/.config/nvim" ] && diff -rq -x lazy-lock.json -x lazyvim.json -x .git "$REPO/config/nvim" "$HOME/.config/nvim" >/dev/null; then ok "~/.config/nvim"; else
+  if [ -d "$HOME/.config/nvim" ] && diff -rq -x lazy-lock.json -x lazyvim.json -x .git -x .claude "$REPO/config/nvim" "$HOME/.config/nvim" >/dev/null; then ok "~/.config/nvim"; else
     if [ -e "$HOME/.config/nvim" ]; then chg "~/.config/nvim (replaced; old folder backed up)"; else chg "~/.config/nvim (new)"; fi
     if [ $DRY = 0 ]; then
       backup .config/nvim; rm -rf "$HOME/.config/nvim"; mkdir -p "$HOME/.config"
