@@ -6,19 +6,21 @@ My macOS terminal: Ghostty, zsh with Powerlevel10k, fzf search, yazi, LazyVim an
 
 Needs macOS on Apple Silicon, [Homebrew](https://brew.sh) and [Ghostty](https://ghostty.org).
 
-```sh
-git clone https://github.com/singhtejpreet2004/terminal-setup.git ~/terminal-setup
-cd ~/terminal-setup
-```
+**With Claude Code (recommended):** run `claude` in your home folder and paste:
 
-**With Claude Code (recommended):** run `claude` in that folder and say `follow CLAUDE.md`.
+> Clone https://github.com/singhtejpreet2004/terminal-setup.git into ~/terminal-setup, read its CLAUDE.md and follow it from start to finish.
+
+It installs, tests, deletes the clone and then reports.
 
 **By hand:**
 
 ```sh
+git clone https://github.com/singhtejpreet2004/terminal-setup.git ~/terminal-setup
+cd ~/terminal-setup
 ./install.sh --dry-run   # see what would change
 ./install.sh             # install
 ./verify.sh              # check
+./scripts/cleanup.sh     # optional: shows how to delete the clone
 ```
 
 Then open a new Ghostty window and type `cheat` for the shortcuts.

@@ -32,7 +32,7 @@ while [ $# -gt 0 ]; do
     --dry-run) DRY=1 ;;
     --only|--skip|--restore) [ $# -ge 2 ] || { usage; exit 2; }
       case $1 in --only) ONLY=$2 ;; --skip) SKIP=$2 ;; --restore) RESTORE=$2 ;; esac; shift ;;
-    --list-backups) ls -1 "$BACKUPS" 2>/dev/null || say "no backups"; exit 0 ;;
+    --list-backups) ls -1 "$BACKUPS" 2>/dev/null | grep "^[0-9]" || say "no backups"; exit 0 ;;
     -h|--help) usage; exit 0 ;;
     *) usage; exit 2 ;;
   esac

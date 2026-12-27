@@ -1,11 +1,11 @@
-# 01 Dry run and approval
+# 01 Dry run
 
 ```sh
 ./install.sh --dry-run
 ```
 
-Then read the current `~/.zshrc`, `~/.zprofile` and `~/.gitconfig`, if they exist. Look for lines that matter on this computer: company PATH entries, proxies, certificates, work aliases, tool setup lines. Mask any secret values you show.
+Then read the current `~/.zshrc`, `~/.zprofile` and `~/.gitconfig`, if they exist. Note the lines that matter on this computer: company PATH entries, proxies, certificates, work aliases, tool setup lines. Step 03 moves them into `~/.zshrc.local`. Mask any secret values you show.
 
-**USER:** in plain words, list what will be replaced, what will be added, and the lines you plan to move into `~/.zshrc.local`. Ask for approval.
+Tell the user in a few lines what will be replaced and which lines you will keep, then continue without waiting. Everything replaced is backed up.
 
-**Pass:** the dry run ends with "change(s) would be made", and the user has approved.
+**Pass:** the dry run ends with "change(s) would be made" and prints no `FAILED`.

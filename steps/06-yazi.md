@@ -7,7 +7,7 @@ ya pkg list
 
 **Pass:** 10 plugins and the `tokyo-night` flavor are listed.
 
-**USER:** in a new Ghostty window, type `y`, move onto an image and check the preview. `q` quits.
+**USER (final report):** in a new Ghostty window, type `y`, move onto an image and check the preview. `q` quits.
 
 **If it fails**
 - A hash or download error: check the network, then rerun. Don't delete the hashes in `package.toml`.

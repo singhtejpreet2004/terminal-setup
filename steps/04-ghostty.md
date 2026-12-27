@@ -8,7 +8,7 @@
 
 **Pass:** theme is TokyoNight, the font is MesloLGS Nerd Font Mono at size 16, and the font is listed.
 
-**USER:** quit Ghostty fully (Cmd+Q) and open it again; this ends a Claude session running inside it, so resume with `claude --resume`. Confirm that `ls` shows icons, not boxes. For the drop-down terminal (Ctrl+`), allow Ghostty in System Settings > Privacy & Security > Accessibility. If company policy blocks that, only the drop-down shortcut is lost.
+**USER (final report):** quit Ghostty fully (Cmd+Q) and open it again. This ends a Claude session running inside it, so it must wait until everything is done. Confirm that `ls` shows icons, not boxes. For the drop-down terminal (Ctrl+`), allow Ghostty in System Settings > Privacy & Security > Accessibility. If company policy blocks that, only the drop-down shortcut is lost.
 
 **If it fails**
 - Config rejected: Ghostty is probably old. This config was made with 1.4.0. **USER** updates it.
