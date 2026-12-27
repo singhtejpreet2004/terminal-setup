@@ -12,6 +12,7 @@ t ".zshrc installed" same home/zshrc .zshrc
 for f in .zshrc .p10k.zsh .zshrc.local .config/zsh/dev-files.zsh .config/zsh/dev-tools.zsh .config/zsh/dev-search.zsh .config/zsh/dev-keys.zsh; do t "syntax: ~/$f" zsh -n "$HOME/$f"; done
 loads() { local o; o=$(zsh -ic 'whence -w ls ll y ff fif fcd z >/dev/null && [[ -n $LS_COLORS && $EDITOR == nvim ]] && print READY' </dev/null 2>/dev/null); case $o in *READY*) ;; *) return 1 ;; esac; }
 t "interactive zsh loads everything" loads
+grep -q "^ *os_icon" "$HOME/.p10k.zsh" 2>/dev/null || note "prompt additions from steps/09-prompt.md are not applied"
 t "abbreviations file" same config/zsh-abbr/user-abbreviations .config/zsh-abbr/user-abbreviations
 t "cheatsheet" test -r "$HOME/.config/terminal-setup/CHEATSHEET.md"
 t "git uses delta" sh -c '[ "$(git config --global --includes core.pager)" = delta ]'

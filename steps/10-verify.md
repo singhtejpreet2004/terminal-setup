@@ -1,4 +1,4 @@
-# 09 Optional extras and full check
+# 10 Optional extras and full check
 
 ```sh
 ./install.sh --only keys,thefuck
@@ -15,4 +15,4 @@
 - `gs` then space: becomes `git status`
 - `ls`, `y`, `ff`, `cheat`
 
-If anything FAILs, fix it with that stage's step file and run `./verify.sh` again. Then go on to step 10.
+If anything FAILs, fix it with that stage's step file and run `./verify.sh` again. Then go on to step 11.

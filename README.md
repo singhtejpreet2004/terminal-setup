@@ -10,7 +10,7 @@ Needs macOS on Apple Silicon, [Homebrew](https://brew.sh) and [Ghostty](https://
 
 > Clone https://github.com/singhtejpreet2004/terminal-setup.git into ~/terminal-setup, read its CLAUDE.md and follow it from start to finish.
 
-It installs, tests, deletes the clone and then reports.
+It installs, extends the prompt (`steps/09-prompt.md`), tests, deletes the clone and then reports.
 
 **By hand:**
 
