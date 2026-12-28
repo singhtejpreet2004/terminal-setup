@@ -101,6 +101,8 @@ if [ -n "$RESTORE" ]; then
 fi
 
 # ---- stages
+have_ghostty() { [ -d "${TS_APPS:-/Applications}/Ghostty.app" ] || [ -d "$HOME/Applications/Ghostty.app" ]; }
+
 stage_preflight() {
   [ "$(uname -s)" = Darwin ] || die "this installer is for macOS"
   xcode-select -p >/dev/null 2>&1 || die "Apple developer tools missing. Run: xcode-select --install"
@@ -109,10 +111,15 @@ stage_preflight() {
     has brew || die "Homebrew not found. Install it from https://brew.sh, then rerun"
   fi
   ok "macOS $(sw_vers -productVersion) $(uname -m), developer tools, Homebrew at $(brew --prefix)"
-  if [ -d /Applications/Ghostty.app ] || [ -d "$HOME/Applications/Ghostty.app" ]; then ok "Ghostty"; else warn "Ghostty not found in Applications; its settings will still be installed"; fi
+  if have_ghostty; then ok "Ghostty"; else say "  note    Ghostty is not installed yet; the packages stage installs it"; fi
 }
 
 stage_packages() {
+  # Not in the Brewfile: brew would fail on a Ghostty that was installed by hand.
+  if ! have_ghostty; then
+    chg "install Ghostty"
+    [ $DRY = 1 ] || brew install --cask ghostty || die "Ghostty did not install; get it from https://ghostty.org/download and rerun"
+  fi
   if brew bundle check --file="$REPO/Brewfile" --no-upgrade >/dev/null 2>&1; then ok "all Brewfile packages"; else
     chg "install missing packages:"
     brew bundle check --file="$REPO/Brewfile" --no-upgrade --verbose 2>/dev/null | grep '→' 

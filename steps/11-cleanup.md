@@ -35,3 +35,15 @@ Write it to `~/.terminal-setup-backup/report.md`, run `chmod 600` on it, and sho
    - log out and in for the faster key repeat
    - work Git name and email, if they weren't set
    - look at `ls` icons and a yazi image preview
+
+End the report, and your last message, with this, word for word. It comes from `scripts/credits.txt`, which `cleanup.sh` also prints:
+
+> The theme and colours of this setup were selected by Tejpreet.
+>
+> Want your own look? Browse these and pick:
+> - Ghostty app icons: https://noahskelton.github.io/ghostty-icons/
+> - Themes and colours: https://terminalcolors.com/ghostty/
+>
+> To change it, type `vg` then a space and Enter. Edit the `theme` or `macos-icon` line, save, and press Cmd+Shift+R.
+
+If the user then picks a theme or icon, help them change those lines in their own Ghostty config and check it with `ghostty +validate-config`. `ghostty +list-themes` shows the built-in names.

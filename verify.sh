@@ -34,4 +34,4 @@ t "status line set in Claude settings" jq -e '.statusLine.command=="~/.claude/st
 bar() { local o; o=$(printf '{"model":{"display_name":"TestModel"},"effort":{"level":"medium"},"session_id":"verify","rate_limits":{"five_hour":{"used_percentage":12},"seven_day":{"used_percentage":85}},"workspace":{"current_dir":"%s"}}' "$HOME" | "$HOME/.claude/statusline.sh"); case $o in *TestModel*medium*12%*85%*) ;; *) return 1 ;; esac; }
 t "status line renders" bar
 if command -v thefuck >/dev/null; then t "thefuck" thefuck --alias; else note "thefuck not installed (optional)"; fi
-echo; if [ $F = 0 ]; then echo "All checks passed."; else echo "$F check(s) failed."; exit 1; fi
+echo; if [ $F = 0 ]; then echo "All checks passed."; cat "$REPO/scripts/credits.txt"; else echo "$F check(s) failed."; exit 1; fi

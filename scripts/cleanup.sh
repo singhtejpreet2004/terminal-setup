@@ -4,7 +4,7 @@
 #   scripts/cleanup.sh --yes   delete it
 # Kept: the installed settings and ~/.terminal-setup-backup (your old files, plus a copy of the undo command).
 main() {
-  local repo bk="$HOME/.terminal-setup-backup" f extra
+  local repo bk="$HOME/.terminal-setup-backup" f extra credits
   repo=$(cd "$(dirname "$0")/.." && pwd -P) || exit 1
   stop() { echo "NOT DELETED: $*" >&2; exit 1; }
   [ -f "$repo/install.sh" ] && [ -f "$repo/versions.lock" ] && [ -d "$repo/.git" ] || stop "$repo is not a terminal-setup clone"
@@ -24,7 +24,8 @@ main() {
     echo "Undo: $bk/undo.sh --list-backups, then $bk/undo.sh --restore <stamp>"
   fi
   for f in nvim mason verify; do rm -f "${TMPDIR:-/tmp}/ts-$f.log"; done
+  credits=$(cat "$repo/scripts/credits.txt")
   cd "$HOME" && rm -rf "$repo" && [ ! -e "$repo" ] || stop "could not remove $repo completely"
-  echo "Deleted $repo"
+  echo "Deleted $repo"; echo "$credits"
 }
 main "$@"; exit

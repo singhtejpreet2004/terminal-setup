@@ -1,0 +1,11 @@
+
+------------------------------------------------------------
+ The theme and colours of this setup were selected by Tejpreet.
+
+ Want your own look? Browse these and pick:
+   Ghostty app icons:  https://noahskelton.github.io/ghostty-icons/
+   Themes and colours: https://terminalcolors.com/ghostty/
+
+ To change it, type  vg  then a space and Enter. Edit the
+ "theme" or "macos-icon" line, save, and press Cmd+Shift+R.
+------------------------------------------------------------

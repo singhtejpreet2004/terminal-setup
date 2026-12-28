@@ -5,7 +5,7 @@ You are on a Mac that should get the terminal setup in this repo. When the user 
 Order: base setup (`00` to `08`), then the additional prompt work (`09`), then the full test (`10`), then cleanup and report (`11`). Step `09` comes on top of the base setup and is not optional.
 
 ## What is at stake
-This is the user's **work laptop**. It may hold company code, credentials, certificates, VPN and security settings, and the user depends on it for work. A broken shell, a lost work setting or a leaked secret costs far more than an unfinished prompt theme. Be careful before being fast:
+Different people use this repo, each on their own Mac. Treat it as the user's **work laptop**. It may hold company code, credentials, certificates, VPN and security settings, and the user depends on it for work. A broken shell, a lost work setting or a leaked secret costs far more than an unfinished prompt theme. Be careful before being fast:
 
 - **Touch only what this setup owns:** the files listed by the dry run, `~/.zshrc.local`, `~/.p10k.zsh`, and this clone. Leave every other file, app, project and account alone.
 - **Never open or copy** `~/.ssh`, `~/.aws`, `~/.gnupg`, `~/.kube`, `~/.config/gcloud`, keychains, `.env` files, shell history or saved logins. Nothing here needs them.
